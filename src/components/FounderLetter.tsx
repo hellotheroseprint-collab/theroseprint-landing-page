@@ -7,7 +7,9 @@ export default function FounderLetter() {
     <section id="letter" className="letter">
       <img className="letter__rose" src="/rose-outline.svg" alt="" />
       <div className="letter__inner">
-        <span className="eyebrow eyebrow--ink">{letter.eyebrow}</span>
+        {letter.eyebrow ? (
+          <span className="eyebrow eyebrow--ink">{letter.eyebrow}</span>
+        ) : null}
         <p className="letter__quote">
           &quot;{letter.quoteBefore}
           <em>{letter.quoteEmphasis}</em>&quot;
