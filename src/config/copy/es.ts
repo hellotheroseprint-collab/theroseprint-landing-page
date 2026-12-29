@@ -150,18 +150,18 @@ export const esCopy: LandingCopy = {
     ],
   },
   letter: {
-    eyebrow: "Carta de la autora · página 03",
+    eyebrow: "",
     quoteBefore:
       "Entré esperando una cita cualquiera de martes. Salí con una afección crónica de la piel — ",
     quoteEmphasis: "de por vida.",
     body: "No voy a prometer que tu rosácea se cure, ni a decir que tengo tu receta exacta: cada piel es distinta. Lo que sí voy a compartir es todo lo que aprendí en diez años: la ciencia, la rutina y las prácticas que calmaron mi piel y la mantuvieron así.",
-    sign: "— the roseprint",
+    sign: "— Florencia",
     role: "Fundadora",
   },
   start: {
     eyebrow: "Dos formas de empezar",
-    titleLine1: { pre: "Cálmala esta n", accent: "o", post: "che," },
-    titleLine2: "o entiéndela de verdad.",
+    titleLine1: { pre: "Una te acompaña esta n", accent: "o", post: "che." },
+    titleLine2: "La otra te ayuda a entenderla.",
     footnote: "Las dos se entregan por Payhip. Ninguna requiere la otra.",
     payhipNote: "Pago seguro con Payhip",
     calmKicker: "Para empezar, gratis",
