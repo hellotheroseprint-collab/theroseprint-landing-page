@@ -12,6 +12,7 @@ export const GUIDE_PRICE_USD = 26;
 export const GUIDE_PRICE_USD_ES = 17;
 
 export const GUIDE_TITLE = "The Rosacea Blueprint";
+export const GUIDE_TITLE_ES = "El mapa de la rosácea";
 
 export const GUIDE_FACTS = [
   { key: "36", val: "pages, in three parts — understand, care, live" },

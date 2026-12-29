@@ -1,7 +1,7 @@
 import {
   FREE_GUIDE_TITLE,
   GUIDE_PRICE_USD_ES,
-  GUIDE_TITLE,
+  GUIDE_TITLE_ES,
 } from "../guide";
 import type { LandingCopy } from "./types";
 
@@ -18,17 +18,17 @@ export const esCopy: LandingCopy = {
     ogTitle:
       "The Roseprint — recursos, guías y herramientas prácticas sobre rosácea",
     ogDescription:
-      "La rosácea es más que enrojecimiento. Entiende tu piel, observa qué la afecta y avanza con más información: la guía The Rosacea Blueprint, una guía inicial gratuita y la app, muy pronto.",
+      "La rosácea es más que enrojecimiento. Entiende tu piel, observa qué la afecta y avanza con más información: El mapa de la rosácea, una guía inicial gratuita y la app, muy pronto.",
     ogUrl: "https://www.theroseprint.app/es/",
   },
   nav: {
     ariaLabel: "Principal",
     wordmark: "the roseprint.",
     links: [
-      { href: "#inside", label: "Por dentro" },
-      { href: "#parts", label: "Las tres partes" },
-      { href: "#letter", label: "Quién escribe" },
-      { href: "#start", label: "Gratis o completa" },
+      { href: "#inside", label: "Vista previa" },
+      { href: "#parts", label: "Contenido" },
+      { href: "#letter", label: "La autora" },
+      { href: "#start", label: "Empezar" },
     ],
     cta: `$${GUIDE_PRICE_USD_ES} · Obtener`,
     langAriaLabel: "Idioma",
@@ -36,7 +36,7 @@ export const esCopy: LandingCopy = {
     langEs: "ES",
   },
   hero: {
-    eyebrow: GUIDE_TITLE,
+    eyebrow: GUIDE_TITLE_ES,
     edition: "Primera edición",
     titleLine1: "Entiende tu",
     titleLine2: { pre: "ros", accent: "á", post: "cea." },
@@ -64,9 +64,9 @@ export const esCopy: LandingCopy = {
     ],
   },
   lookInside: {
-    titleLine1: "Mira unas",
-    titleLine2: { pre: "p", accent: "á", post: "ginas primero." },
-    eyebrow: "Por dentro",
+    titleLine1: "Hojea unas",
+    titleLine2: { pre: "p", accent: "á", post: "ginas." },
+    eyebrow: "Vista previa",
     moreEyebrow: "Y 32 más",
     moreBody: "La rutina, los desencadenantes, las hojas imprimibles.",
     cta: `Obtenerla — $${GUIDE_PRICE_USD_ES}`,
@@ -150,7 +150,7 @@ export const esCopy: LandingCopy = {
     ],
   },
   letter: {
-    eyebrow: "Una carta para empezar · página 03",
+    eyebrow: "Carta de la autora · página 03",
     quoteBefore:
       "Entré esperando una cita cualquiera de martes. Salí con una afección crónica de la piel — ",
     quoteEmphasis: "de por vida.",
@@ -171,7 +171,7 @@ export const esCopy: LandingCopy = {
     calmPrice: "Gratis",
     calmCta: "Obtener The Calm Kit gratis",
     blueprintKicker: "La guía completa",
-    blueprintTitle: GUIDE_TITLE,
+    blueprintTitle: GUIDE_TITLE_ES,
     blueprintLede:
       "El mapa entero: qué es la rosácea, la rutina que se sostuvo, los desencadenantes que conviene probar primero y qué preguntarle a tu dermatólogo.",
     blueprintCta: `Obtener la guía — $${GUIDE_PRICE_USD_ES}`,
@@ -199,7 +199,7 @@ export const esCopy: LandingCopy = {
   },
   app: {
     eyebrow: "Muy pronto · la app",
-    titleBefore: "Sigue los brotes, encuentra patrones, mantén la r",
+    titleBefore: "Registra tus brotes, encuentra patrones y mantén tu r",
     titleAccent: { pre: "", accent: "u", post: "tina." },
     lede: "La app de The Roseprint es un espacio personal para entender tu rosácea con el tiempo. Únete a la lista de espera para enterarte primero.",
     note: "Gratis. Sin spam, nunca.",
@@ -247,7 +247,7 @@ export const esCopy: LandingCopy = {
     cta: `Obtener la guía — $${GUIDE_PRICE_USD_ES}`,
     wordmark: "the roseprint.",
     links: [
-      { href: "#top", label: GUIDE_TITLE },
+      { href: "#top", label: GUIDE_TITLE_ES },
       { href: "#start", label: FREE_GUIDE_TITLE },
       { href: `mailto:${FAQ_MAIL}`, label: FAQ_MAIL },
     ],
@@ -255,7 +255,7 @@ export const esCopy: LandingCopy = {
       "© 2026 The Roseprint. No es consejo médico: consulta siempre a un dermatólogo para el diagnóstico y el tratamiento.",
   },
   dock: {
-    title: GUIDE_TITLE,
+    title: GUIDE_TITLE_ES,
     note: `$${GUIDE_PRICE_USD_ES} · PDF al instante`,
     cta: "Obtener",
   },
