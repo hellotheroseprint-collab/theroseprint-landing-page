@@ -338,6 +338,30 @@ a.guide-buy--on-dark:hover {
   color: var(--color-deep-rose);
 }
 
+.nav__lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.nav__lang a {
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.nav__lang a:hover,
+.nav__lang a[aria-current="page"] {
+  color: var(--color-charcoal);
+}
+
+.nav__lang-sep {
+  color: var(--color-warm-gray);
+}
+
 /* Book */
 
 .book {
@@ -1659,6 +1683,14 @@ a.guide-buy--on-dark:hover {
 @media (max-width: 720px) {
   .nav__links {
     display: none;
+  }
+
+  .nav__bar {
+    gap: 0.65rem;
+  }
+
+  .nav__lang {
+    margin-left: auto;
   }
 
   .hero__slot {

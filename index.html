@@ -11,12 +11,79 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#FAF6F1" />
+    <link rel="canonical" href="https://www.theroseprint.app/" />
+    <link rel="alternate" hreflang="en" href="https://www.theroseprint.app/" />
+    <link rel="alternate" hreflang="es" href="https://www.theroseprint.app/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.theroseprint.app/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <link rel="mask-icon" href="/favicon-mono.svg" color="#2C2825" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <style>
+      html.rp-locale-pending,
+      html.rp-locale-pending body {
+        background: #faf6f1;
+        visibility: hidden;
+      }
+    </style>
+    <script>
+      (function () {
+        var path = (location.pathname.replace(/\/+$/, "") || "/");
+        if (path !== "/") return;
+
+        var spanishCountries = {
+          AR: 1, BO: 1, CL: 1, CO: 1, CR: 1, CU: 1, DO: 1, EC: 1, SV: 1, GQ: 1,
+          GT: 1, HN: 1, MX: 1, NI: 1, PA: 1, PY: 1, PE: 1, PR: 1, ES: 1, UY: 1, VE: 1
+        };
+        var preference = null;
+        try {
+          preference = localStorage.getItem("rp_locale");
+        } catch (e) {}
+
+        function goSpanish() {
+          location.replace("/es/" + location.search + location.hash);
+        }
+
+        if (preference === "es") {
+          goSpanish();
+          return;
+        }
+        if (preference === "en") return;
+        if (/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|quora link preview|preview|whatsapp|telegrambot/i.test(navigator.userAgent)) {
+          return;
+        }
+
+        document.documentElement.classList.add("rp-locale-pending");
+
+        var settled = false;
+        function showEnglish() {
+          if (settled) return;
+          settled = true;
+          document.documentElement.classList.remove("rp-locale-pending");
+        }
+
+        var timer = setTimeout(showEnglish, 1500);
+        fetch("https://api.country.is/")
+          .then(function (response) {
+            return response.ok ? response.json() : null;
+          })
+          .then(function (data) {
+            clearTimeout(timer);
+            var code = data && data.country ? String(data.country).toUpperCase() : "";
+            if (spanishCountries[code]) {
+              goSpanish();
+              return;
+            }
+            showEnglish();
+          })
+          .catch(function () {
+            clearTimeout(timer);
+            showEnglish();
+          });
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

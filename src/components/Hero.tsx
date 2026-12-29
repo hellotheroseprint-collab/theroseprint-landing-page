@@ -2,15 +2,7 @@ import type { RefObject } from "react";
 import Accent from "./Accent";
 import BookCover from "./BookCover";
 import GuideBuyButton from "./GuideBuyButton";
-import {
-  COVER_ALT,
-  HERO_CTA,
-  HERO_EDITION,
-  HERO_EYEBROW,
-  HERO_LEDE,
-  HERO_PRICE_NOTE,
-  PRICE_LABEL,
-} from "../config/landing";
+import { useCopy } from "../locale/useLocale";
 
 type HeroProps = {
   slotRef: RefObject<HTMLDivElement | null>;
@@ -18,18 +10,22 @@ type HeroProps = {
 };
 
 export default function Hero({ slotRef, imgRef }: HeroProps) {
+  const { hero, start } = useCopy();
+
   return (
     <section id="top" className="hero">
       <div className="hero__grain" aria-hidden="true" />
       <div className="wrap hero__top hero__fade">
-        <span>{HERO_EYEBROW}</span>
-        <span>{HERO_EDITION}</span>
+        <span>{hero.eyebrow}</span>
+        <span>{hero.edition}</span>
       </div>
       <div className="wrap hero__mid">
         <h1 className="hero__title hero__fade">
-          <span className="hero__line">Know your</span>
+          <span className="hero__line">{hero.titleLine1}</span>
           <span className="hero__line hero__line--end">
-            sk<Accent>i</Accent>n.
+            {hero.titleLine2.pre}
+            <Accent>{hero.titleLine2.accent}</Accent>
+            {hero.titleLine2.post}
           </span>
         </h1>
         <div ref={slotRef} className="hero__slot">
@@ -37,21 +33,21 @@ export default function Hero({ slotRef, imgRef }: HeroProps) {
             ref={imgRef}
             className="hero__still"
             role="img"
-            aria-label={COVER_ALT}
+            aria-label={hero.coverAlt}
           >
             <BookCover />
           </div>
         </div>
       </div>
       <div className="wrap hero__bottom hero__fade">
-        <p className="hero__lede">{HERO_LEDE}</p>
+        <p className="hero__lede">{hero.lede}</p>
         <div className="hero__offer">
           <div className="hero__price">
-            <span className="hero__amount">{PRICE_LABEL}</span>
-            <span className="hero__note">{HERO_PRICE_NOTE}</span>
+            <span className="hero__amount">{start.priceLabel}</span>
+            <span className="hero__note">{hero.priceNote}</span>
           </div>
           <GuideBuyButton source="hero" size="lg">
-            {HERO_CTA}
+            {hero.cta}
           </GuideBuyButton>
         </div>
       </div>

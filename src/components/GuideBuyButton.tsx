@@ -1,14 +1,14 @@
 import type { ReactNode } from "react";
 import {
-  FREE_GUIDE_PRODUCT_ID,
-  FREE_GUIDE_URL,
-  GUIDE_PRICE_USD,
-  PAYHIP_PRODUCT_ID,
+  freeGuideProductId,
+  freeGuideUrl,
   guidePurchaseUrl,
-  isGuideCheckoutReady,
+  isPaidGuideCheckoutReady,
+  paidGuideProductId,
   type GuideCtaSource,
 } from "../config/guide";
 import { track } from "../analytics/track";
+import { useLocale } from "../locale/useLocale";
 
 type GuideBuyButtonProps = {
   source: GuideCtaSource;
@@ -44,6 +44,9 @@ export default function GuideBuyButton({
   className = "",
   children,
 }: GuideBuyButtonProps) {
+  const { copy, locale } = useLocale();
+  const { buy } = copy;
+  const productId = paidGuideProductId(locale);
   const classes = [
     "guide-buy",
     `guide-buy--${variant}`,
@@ -54,9 +57,10 @@ export default function GuideBuyButton({
     .join(" ");
 
   if (product === "free") {
+    const freeProductId = freeGuideProductId(locale);
     return (
       <a
-        href={FREE_GUIDE_URL}
+        href={freeGuideUrl(locale)}
         className={classes}
         target="_blank"
         rel="noopener noreferrer"
@@ -65,20 +69,20 @@ export default function GuideBuyButton({
           track("rp_payhip_click", {
             source,
             product: "free",
-            product_id: FREE_GUIDE_PRODUCT_ID,
+            product_id: freeProductId,
           });
         }}
       >
-        {children ?? "Get the free guide \u2192"}
+        {children ?? buy.freeFallback}
       </a>
     );
   }
 
-  const label = children ?? `Get the guide — $${GUIDE_PRICE_USD}`;
-  const href = guidePurchaseUrl(source);
+  const label = children ?? buy.paidFallback;
+  const href = guidePurchaseUrl(source, locale);
   const opensProductPage = source === "hero";
 
-  if (!isGuideCheckoutReady || !href) {
+  if (!isPaidGuideCheckoutReady(locale) || !href) {
     if (variant === "text" || variant === "on-dark") {
       return (
         <a href="#guide" className={classes} onClick={() => track("rp_guide_cta_click", { source, ready: false })}>
@@ -89,7 +93,7 @@ export default function GuideBuyButton({
 
     return (
       <button type="button" className={classes} disabled>
-        Checkout coming soon
+        {buy.checkoutSoon}
       </button>
     );
   }
@@ -99,7 +103,7 @@ export default function GuideBuyButton({
       href={href}
       className={opensProductPage ? classes : `${classes} payhip-buy-button`}
       data-theme={opensProductPage ? undefined : "none"}
-      data-product={opensProductPage ? undefined : PAYHIP_PRODUCT_ID}
+      data-product={opensProductPage ? undefined : productId}
       target="_blank"
       rel="noopener noreferrer"
       onClick={(event) => {
@@ -107,12 +111,12 @@ export default function GuideBuyButton({
         track("rp_payhip_click", {
           source,
           product: "paid",
-          product_id: PAYHIP_PRODUCT_ID,
+          product_id: productId,
         });
         if (
           !opensProductPage &&
-          PAYHIP_PRODUCT_ID &&
-          openPayhipOverlay(PAYHIP_PRODUCT_ID)
+          productId &&
+          openPayhipOverlay(productId)
         ) {
           event.preventDefault();
         }

@@ -1,19 +1,12 @@
 import { useState, type FormEvent } from "react";
 import Accent from "./Accent";
 import { track } from "../analytics/track";
-import {
-  APP_EYEBROW,
-  APP_LEDE,
-  APP_NOTE,
-  APP_SCREEN_ALT,
-  WAITLIST_ERROR,
-  WAITLIST_SUCCESS_TEXT,
-  WAITLIST_SUCCESS_TITLE,
-} from "../config/landing";
+import { useCopy } from "../locale/useLocale";
 
 const INLINE_FORM_ID = "9454569";
 
 export default function AppWaitlist() {
+  const { app } = useCopy();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
@@ -42,20 +35,22 @@ export default function AppWaitlist() {
     <section id="app" className="app">
       <div className="wrap app__card">
         <div className="phone">
-          <img src="/app-home.png" alt={APP_SCREEN_ALT} />
+          <img src="/app-home.png" alt={app.screenAlt} />
         </div>
         <div className="app__copy">
-          <span className="eyebrow eyebrow--muted">{APP_EYEBROW}</span>
+          <span className="eyebrow eyebrow--muted">{app.eyebrow}</span>
           <h3>
-            Track flares, spot patterns, keep the r<Accent>o</Accent>utine.
+            {app.titleBefore}
+            <Accent>{app.titleAccent.accent}</Accent>
+            {app.titleAccent.post}
           </h3>
-          <p>{APP_LEDE}</p>
+          <p>{app.lede}</p>
         </div>
         <div id="waitlist" className="waitlist">
           {status === "success" ? (
             <div className="waitlist__success">
-              <p className="waitlist__success-title">{WAITLIST_SUCCESS_TITLE}</p>
-              <p className="waitlist__success-text">{WAITLIST_SUCCESS_TEXT}</p>
+              <p className="waitlist__success-title">{app.successTitle}</p>
+              <p className="waitlist__success-text">{app.successText}</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit}>
@@ -64,8 +59,8 @@ export default function AppWaitlist() {
                   className="waitlist__input"
                   type="email"
                   name="email_address"
-                  placeholder="Email address"
-                  aria-label="Email address"
+                  placeholder={app.emailPlaceholder}
+                  aria-label={app.emailAriaLabel}
                   autoComplete="email"
                   required
                   value={email}
@@ -77,15 +72,15 @@ export default function AppWaitlist() {
                   type="submit"
                   disabled={status === "sending"}
                 >
-                  {status === "sending" ? "Joining…" : "Join"}
+                  {status === "sending" ? app.joining : app.join}
                 </button>
               </div>
               {status === "error" && (
                 <p className="waitlist__error" role="alert">
-                  {WAITLIST_ERROR}
+                  {app.error}
                 </p>
               )}
-              <p className="waitlist__note">{APP_NOTE}</p>
+              <p className="waitlist__note">{app.note}</p>
             </form>
           )}
         </div>

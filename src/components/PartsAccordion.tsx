@@ -1,19 +1,20 @@
 import { useState } from "react";
 import Accent from "./Accent";
-import { PARTS, PARTS_EYEBROW, PARTS_HELPER } from "../config/landing";
+import { useCopy } from "../locale/useLocale";
 
 export default function PartsAccordion() {
+  const { parts } = useCopy();
   const [open, setOpen] = useState(0);
 
   return (
     <section id="parts" className="parts">
       <div className="wrap">
         <div className="parts__head">
-          <span className="eyebrow">{PARTS_EYEBROW}</span>
-          <span className="parts__helper">{PARTS_HELPER}</span>
+          <span className="eyebrow">{parts.eyebrow}</span>
+          <span className="parts__helper">{parts.helper}</span>
         </div>
         <div className="parts__list">
-          {PARTS.map((part, index) => {
+          {parts.items.map((part, index) => {
             const expanded = open === index;
             const panelId = `part-${part.id}`;
             return (
@@ -27,12 +28,14 @@ export default function PartsAccordion() {
                 >
                   <span className="parts__num">{part.num}</span>
                   <span className="parts__word">
-                    {part.pre}
-                    <Accent>{part.italic}</Accent>
-                    {part.post}
+                    {part.word.pre}
+                    <Accent>{part.word.accent}</Accent>
+                    {part.word.post}
                   </span>
                   <span className="parts__aside">
-                    <span className="parts__range">pp. {part.range}</span>
+                    <span className="parts__range">
+                      {parts.pagePrefix} {part.range}
+                    </span>
                     <span className="parts__sign" aria-hidden="true">
                       {expanded ? "−" : "+"}
                     </span>

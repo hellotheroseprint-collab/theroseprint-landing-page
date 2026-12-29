@@ -1,20 +1,24 @@
 import Accent from "./Accent";
-import { FAQ_INTRO, FAQ_MAIL, FAQS } from "../config/landing";
+import { useCopy } from "../locale/useLocale";
 
 export default function Faq() {
+  const { faq } = useCopy();
+
   return (
     <section id="faq" className="faq">
       <div className="wrap faq__grid">
         <div className="faq__intro">
           <h2>
-            Questi<Accent>o</Accent>ns
+            {faq.title.pre}
+            <Accent>{faq.title.accent}</Accent>
+            {faq.title.post}
           </h2>
           <p>
-            {FAQ_INTRO} <a href={`mailto:${FAQ_MAIL}`}>{FAQ_MAIL}</a>
+            {faq.intro} <a href={`mailto:${faq.mail}`}>{faq.mail}</a>
           </p>
         </div>
         <div className="faq__list">
-          {FAQS.map((item) => (
+          {faq.items.map((item) => (
             <details key={item.q} className="faq__item">
               <summary>
                 <span>{item.q}</span>

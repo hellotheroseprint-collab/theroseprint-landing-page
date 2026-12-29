@@ -1,8 +1,7 @@
 import type { RefObject } from "react";
 import BookCover from "./BookCover";
 import GuideBuyButton from "./GuideBuyButton";
-import { GUIDE_TITLE } from "../config/guide";
-import { DOCK_NOTE } from "../config/landing";
+import { useCopy } from "../locale/useLocale";
 
 type FlyingBookProps = {
   flyRef: RefObject<HTMLDivElement | null>;
@@ -23,6 +22,8 @@ type BookDockProps = {
 };
 
 export function BookDock({ dockRef, slotRef, imgRef }: BookDockProps) {
+  const { dock } = useCopy();
+
   return (
     <div ref={dockRef} className="dock" aria-hidden="true" inert>
       <div className="dock__pill">
@@ -32,11 +33,11 @@ export function BookDock({ dockRef, slotRef, imgRef }: BookDockProps) {
           </div>
         </div>
         <div className="dock__copy">
-          <span className="dock__title">{GUIDE_TITLE}</span>
-          <span className="dock__note">{DOCK_NOTE}</span>
+          <span className="dock__title">{dock.title}</span>
+          <span className="dock__note">{dock.note}</span>
         </div>
         <GuideBuyButton source="dock" size="sm">
-          Get it
+          {dock.cta}
         </GuideBuyButton>
       </div>
     </div>

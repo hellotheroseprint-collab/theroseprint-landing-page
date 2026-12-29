@@ -1,27 +1,22 @@
-import {
-  LETTER_BODY,
-  LETTER_EYEBROW,
-  LETTER_QUOTE_BEFORE,
-  LETTER_QUOTE_EMPHASIS,
-  LETTER_ROLE,
-  LETTER_SIGN,
-} from "../config/landing";
+import { useCopy } from "../locale/useLocale";
 
 export default function FounderLetter() {
+  const { letter } = useCopy();
+
   return (
     <section id="letter" className="letter">
       <img className="letter__rose" src="/rose-outline.svg" alt="" />
       <div className="letter__inner">
-        <span className="eyebrow eyebrow--ink">{LETTER_EYEBROW}</span>
+        <span className="eyebrow eyebrow--ink">{letter.eyebrow}</span>
         <p className="letter__quote">
-          &quot;{LETTER_QUOTE_BEFORE}
-          <em>{LETTER_QUOTE_EMPHASIS}</em>&quot;
+          &quot;{letter.quoteBefore}
+          <em>{letter.quoteEmphasis}</em>&quot;
         </p>
         <div className="letter__row">
-          <p className="letter__body">{LETTER_BODY}</p>
+          <p className="letter__body">{letter.body}</p>
           <div className="letter__sign">
-            <p>{LETTER_SIGN}</p>
-            <p className="eyebrow eyebrow--ink">{LETTER_ROLE}</p>
+            <p>{letter.sign}</p>
+            <p className="eyebrow eyebrow--ink">{letter.role}</p>
           </div>
         </div>
       </div>

@@ -2,35 +2,25 @@ import type { RefObject } from "react";
 import BookCover from "./BookCover";
 import GuideBuyButton from "./GuideBuyButton";
 import Accent from "./Accent";
-import { FREE_GUIDE_TITLE, GUIDE_TITLE } from "../config/guide";
-import {
-  BLUEPRINT_CTA,
-  BLUEPRINT_KICKER,
-  BLUEPRINT_LEDE,
-  CALM_CTA,
-  CALM_KICKER,
-  CALM_LEDE,
-  CALM_PRICE,
-  COMPARE_ROWS,
-  PRICE_LABEL,
-  START_EYEBROW,
-  START_FOOTNOTE,
-  START_PAYHIP_NOTE,
-} from "../config/landing";
+import { useCopy } from "../locale/useLocale";
 
 type StartCardsProps = {
   cardRef: RefObject<HTMLDivElement | null>;
 };
 
 export default function StartCards({ cardRef }: StartCardsProps) {
+  const { start } = useCopy();
+
   return (
     <section id="start" className="start">
       <div className="wrap">
-        <span className="eyebrow">{START_EYEBROW}</span>
+        <span className="eyebrow">{start.eyebrow}</span>
         <h2 className="start__title">
-          Calm t<Accent>o</Accent>night,
+          {start.titleLine1.pre}
+          <Accent>{start.titleLine1.accent}</Accent>
+          {start.titleLine1.post}
           <br />
-          or understand it for good.
+          {start.titleLine2}
         </h2>
         <div className="start__grid">
           <article id="free-guide" className="start__card start__card--free">
@@ -41,14 +31,14 @@ export default function StartCards({ cardRef }: StartCardsProps) {
                 alt=""
               />
               <div className="start__name">
-                <span className="eyebrow eyebrow--muted">{CALM_KICKER}</span>
-                <h3>{FREE_GUIDE_TITLE}</h3>
+                <span className="eyebrow eyebrow--muted">{start.calmKicker}</span>
+                <h3>{start.calmTitle}</h3>
               </div>
-              <span className="start__price">{CALM_PRICE}</span>
+              <span className="start__price">{start.calmPrice}</span>
             </div>
-            <p className="start__lede">{CALM_LEDE}</p>
+            <p className="start__lede">{start.calmLede}</p>
             <ul className="start__compare">
-              {COMPARE_ROWS.map((row) => (
+              {start.compareRows.map((row) => (
                 <li key={row.label}>
                   <span>{row.label}</span>
                   <span className="start__value start__value--muted">{row.free}</span>
@@ -62,7 +52,7 @@ export default function StartCards({ cardRef }: StartCardsProps) {
                 variant="secondary"
                 size="lg"
               >
-                {CALM_CTA}
+                {start.calmCta}
               </GuideBuyButton>
             </div>
           </article>
@@ -73,14 +63,14 @@ export default function StartCards({ cardRef }: StartCardsProps) {
                 <BookCover shadow="card" />
               </div>
               <div className="start__name">
-                <span className="eyebrow">{BLUEPRINT_KICKER}</span>
-                <h3>{GUIDE_TITLE}</h3>
+                <span className="eyebrow">{start.blueprintKicker}</span>
+                <h3>{start.blueprintTitle}</h3>
               </div>
-              <span className="start__price">{PRICE_LABEL}</span>
+              <span className="start__price">{start.priceLabel}</span>
             </div>
-            <p className="start__lede">{BLUEPRINT_LEDE}</p>
+            <p className="start__lede">{start.blueprintLede}</p>
             <ul className="start__compare">
-              {COMPARE_ROWS.map((row) => (
+              {start.compareRows.map((row) => (
                 <li key={row.label}>
                   <span>{row.label}</span>
                   <span className="start__value">{row.paid}</span>
@@ -89,13 +79,13 @@ export default function StartCards({ cardRef }: StartCardsProps) {
             </ul>
             <div className="start__cta start__cta--paid">
               <GuideBuyButton source="compare" size="lg">
-                {BLUEPRINT_CTA}
+                {start.blueprintCta}
               </GuideBuyButton>
-              <span className="start__secure">{START_PAYHIP_NOTE}</span>
+              <span className="start__secure">{start.payhipNote}</span>
             </div>
           </article>
         </div>
-        <p className="start__note">{START_FOOTNOTE}</p>
+        <p className="start__note">{start.footnote}</p>
       </div>
     </section>
   );

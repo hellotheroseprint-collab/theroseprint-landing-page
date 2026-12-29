@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback, type FormEvent, type MouseEvent } from "react";
 import { track } from "../analytics/track";
+import { useCopy } from "../locale/useLocale";
 
 const MODAL_FORM_ID = "9454542";
 
@@ -14,6 +15,7 @@ export default function KitModal({ open, onClose }: KitModalProps) {
 }
 
 function KitModalDialog({ onClose }: { onClose: () => void }) {
+  const { modal } = useCopy();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -67,7 +69,7 @@ function KitModalDialog({ onClose }: { onClose: () => void }) {
         <button
           className="kit-modal-close"
           onClick={onClose}
-          aria-label="Close modal"
+          aria-label={modal.closeAriaLabel}
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <line x1="4" y1="4" x2="16" y2="16" />
@@ -79,26 +81,20 @@ function KitModalDialog({ onClose }: { onClose: () => void }) {
           {status === "success" ? (
             <div className="kit-modal-success">
               <div className="kit-modal-success__icon">&#10003;</div>
-              <h2 className="kit-modal-success__title">You&apos;re in!</h2>
-              <p className="kit-modal-success__text">
-                Check your inbox to confirm your spot on the waitlist.
-              </p>
+              <h2 className="kit-modal-success__title">{modal.successTitle}</h2>
+              <p className="kit-modal-success__text">{modal.successText}</p>
               <button
                 type="button"
                 className="kit-modal-success__close"
                 onClick={onClose}
               >
-                Got it
+                {modal.successClose}
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="kit-modal-form">
-              <h2 className="kit-modal-form__title">
-                Be the first to try The Roseprint app
-              </h2>
-              <p className="kit-modal-form__sub">
-                Join the waitlist for early access &mdash; no spam, ever.
-              </p>
+              <h2 className="kit-modal-form__title">{modal.title}</h2>
+              <p className="kit-modal-form__sub">{modal.sub}</p>
 
               <div className="kit-modal-form__field">
                 <input
@@ -107,8 +103,8 @@ function KitModalDialog({ onClose }: { onClose: () => void }) {
                   name="email_address"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Email address"
-                  aria-label="Email address"
+                  placeholder={modal.emailPlaceholder}
+                  aria-label={modal.emailAriaLabel}
                   autoComplete="email"
                   required
                   className="kit-modal-form__input"
@@ -120,18 +116,14 @@ function KitModalDialog({ onClose }: { onClose: () => void }) {
                 disabled={status === "sending"}
                 className="kit-modal-form__submit"
               >
-                {status === "sending" ? "Joining\u2026" : "Join the waitlist"}
+                {status === "sending" ? modal.joining : modal.join}
               </button>
 
               {status === "error" && (
-                <p className="kit-modal-form__error">
-                  Something went wrong. Please try again.
-                </p>
+                <p className="kit-modal-form__error">{modal.error}</p>
               )}
 
-              <p className="kit-modal-form__disclaimer">
-                We respect your privacy. Unsubscribe at anytime.
-              </p>
+              <p className="kit-modal-form__disclaimer">{modal.disclaimer}</p>
             </form>
           )}
         </div>

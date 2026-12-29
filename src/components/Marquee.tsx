@@ -1,11 +1,12 @@
-import { MARQUEE_ITEMS } from "../config/landing";
+import { useCopy } from "../locale/useLocale";
 
 export default function Marquee() {
-  const loop = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
+  const { marquee } = useCopy();
+  const loop = [...marquee, ...marquee];
 
   return (
     <>
-      <p className="sr-only">{MARQUEE_ITEMS.join(". ")}.</p>
+      <p className="sr-only">{marquee.join(". ")}.</p>
       <div className="marquee" aria-hidden="true">
         <div className="marquee__track">
           {loop.map((item, index) => (

@@ -1,15 +1,19 @@
 import Accent from "./Accent";
-import { STATS } from "../config/landing";
+import { useCopy } from "../locale/useLocale";
 
 export default function Manifesto() {
+  const { manifesto } = useCopy();
+
   return (
     <section className="manifesto">
       <div className="wrap">
         <h2 className="manifesto__title">
-          Not a cure. A <Accent>map</Accent> you can follow on your own skin.
+          {manifesto.before}
+          <Accent>{manifesto.accent}</Accent>
+          {manifesto.after}
         </h2>
         <div className="stats">
-          {STATS.map((stat) => (
+          {manifesto.stats.map((stat) => (
             <div className="stats__item" key={stat.n}>
               <span className="stats__num">{stat.n}</span>
               <span className="stats__label">{stat.label}</span>
